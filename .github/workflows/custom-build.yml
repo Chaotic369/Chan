@@ -173,6 +173,21 @@ jobs:
             echo "build-icon.png not found, keeping the default icon"
           fi
 
+      - name: Cache sherpa-onnx library
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.ANDROID_DIR }}/app/libs
+          key: sherpa-onnx-aar-2.0.3
+
+      - name: Download sherpa-onnx library (Local live mode)
+        run: |
+          mkdir -p "$ANDROID_DIR/app/libs"
+          AAR="$ANDROID_DIR/app/libs/sherpa-onnx-2.0.3.aar"
+          if [ ! -s "$AAR" ]; then
+            curl -fL --retry 3 -o "$AAR" "https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.3/sherpa-onnx-2.0.3.aar"
+          fi
+          ls -la "$ANDROID_DIR/app/libs"
+
       - name: Build debug APK (personal flavor)
         working-directory: ${{ env.ANDROID_DIR }}
         run: gradle assemblePersonalDebug --no-daemon --stacktrace
