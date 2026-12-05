@@ -18,7 +18,7 @@ val fetchSherpa by tasks.registering {
         sherpaAar.parentFile.mkdirs()
         val url = "https://github.com/k2-fsa/sherpa-onnx/releases/download/v$sherpaVersion/sherpa-onnx-$sherpaVersion.aar"
         val tmp = File(sherpaAar.parentFile, sherpaAar.name + ".part")
-        val c = java.net.URI(url).toURL().openConnection() as java.net.HttpURLConnection
+        val c = URI(url).toURL().openConnection() as HttpURLConnection
         c.connectTimeout = 30_000; c.readTimeout = 120_000; c.instanceFollowRedirects = true
         c.inputStream.use { i -> tmp.outputStream().use { o -> i.copyTo(o) } }
         check(tmp.length() > 1_000_000) { "sherpa-onnx download looks incomplete" }
